@@ -7,13 +7,25 @@ services:
       dockerfile: dockerfile
     image: sample_project:latest
     restart: always
-    ports:
-      - "8000:8111"
-  deploy:
+    # joins redis' network namespace so config's localhost:6379 reaches redis
+    network_mode: "service:redis"
+    depends_on:
+      - redis
+    deploy:
       mode: replicated
       replicas: 1
     environment:
       CONFIG_TYPE: file
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "${APP_PORT:-8000}:8000" # sample_project http (shares this network namespace)
+    networks:
+      default:
+        aliases:
+          - sample_project
 
   prometheus:
     image: prom/prometheus:v2.51.2
