@@ -21,3 +21,5 @@ go_build_main_go
 *.uml
 *.xml
 *.iml
+# vendored deps include private modules; never commit them to this public repo
+vendor/
