@@ -2,7 +2,7 @@
 
 FROM golang:1.24.3 AS builder
 
-WORKDIR /src
+WORKDIR /app
 
 ENV CGO_ENABLED=0 GOOS=linux GOFLAGS=-mod=vendor
 
@@ -17,8 +17,8 @@ FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app
 
 COPY --from=builder /out/sample_project /app/sample_project
-COPY --from=builder /src/presenter/config /app/presenter/config
-COPY --from=builder /src/languages /app/languages
+COPY --from=builder /app/presenter/config /app/presenter/config
+COPY --from=builder /app/languages /app/languages
 
 EXPOSE 8000
 
