@@ -5,6 +5,8 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+
+	"github.com/go-playground/validator/v10"
 )
 
 type validate struct {
